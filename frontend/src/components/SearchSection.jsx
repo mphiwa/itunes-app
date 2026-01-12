@@ -1,12 +1,21 @@
 import AlbumCard from "./AlbumCard";
 
-function SearchSection() {
+function SearchSection({ results, loading }) {
   return (
     <div className="mb-4">
       <h2>Search Results</h2>
-      <AlbumCard />
+
+      {loading && <p>still Loading</p>}
+
+      {!loading && results.length === 0 && <p>No results yet</p>}
+
+      {!loading &&
+        results.map((album, index) => (
+          <AlbumCard key={index} album={album} />
+        ))}
     </div>
   );
 }
 
 export default SearchSection;
+
