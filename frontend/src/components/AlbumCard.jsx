@@ -1,4 +1,4 @@
-function AlbumCard({ album }) {
+function AlbumCard({ album, isFavourite, onAddFavourite, onRemoveFavourite }) {
   const release = album.releaseDate ? album.releaseDate.slice(0, 10) : "";
 
   return (
@@ -13,6 +13,22 @@ function AlbumCard({ album }) {
             <h5 className="card-title mb-1">{album.albumName}</h5>
             <p className="card-text mb-1">{album.artistName}</p>
             <p className="card-text text-muted">Released: {release}</p>
+            {isFavourite ? (
+                <button
+                className="btn btn-outline-danger btn-sm"
+                onClick={() => onRemoveFavourite(album)}
+                >
+                    Remove from favourites
+                    </button>
+                    ) : (
+                    <button
+                    className="btn btn-outline-primary btn-sm"
+                    onClick={() => onAddFavourite(album)}
+                    >
+                        Add to favourites
+                        </button>
+                    )}
+
           </div>
         </div>
       </div>

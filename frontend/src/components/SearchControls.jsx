@@ -1,3 +1,5 @@
+import { searchAlbums } from "../api/api";
+
 function SearchControls({
   query,
   setQuery,
@@ -5,28 +7,37 @@ function SearchControls({
   setMediaType,
   setResults,
   setLoading,
-  setErrorMessage
+  setErrorMessage,
+  token
 }) {
-  function handleSubmit(e) {
-    e.preventDefault();
 
-    // Phase 4 only: simulate "search" without API
-    setErrorMessage("");
-    setLoading(true);
+  async function handleSubmit(e) {
+  e.preventDefault();
 
-    // fake results to test rendering rules
-    setTimeout(() => {
-      setResults([
-        {
-          albumName: "Example Album",
-          artistName: "Example Artist",
-          coverImage: "https://via.placeholder.com/100",
-          releaseDate: "2020-01-01T00:00:00Z"
-        }
-      ]);
-      setLoading(false);
-    }, 500);
+  if (!query) {
+    setErrorMessage("Please enter a search term.");
+    return;
   }
+
+  if (!token) {
+    setErrorMessage("Token not ready. Please refresh the page.");
+    return;
+  }
+
+  setErrorMessage("");
+  setLoading(true);
+
+  try {
+    const albums = await searchAlbums(query, mediaType, token);
+    setResults(albums);
+  } catch (error) {
+    console.log(error);
+    setErrorMessage("Search failed. Please try again.");
+  } finally {
+    setLoading(false);
+  }
+}
+
 
   return (
     <form onSubmit={handleSubmit} className="row g-2 align-items-center mb-4">

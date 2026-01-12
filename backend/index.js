@@ -58,10 +58,12 @@ app.get("/api/search", verifyToken, async (req, res) => {
   }
 
   try {
-    const url = `https://itunes.apple.com/search?term=${encodeURIComponent(
+    let url = `https://itunes.apple.com/search?term=${encodeURIComponent(
       query
-    )}&media=${encodeURIComponent(mediaType)}&entity=album&limit=20`;
-
+    )}&entity=album&limit=20`;
+    if (mediaType !== "all") {
+      url += `&media=${encodeURIComponent(mediaType)}`;
+    }
     const response = await fetch(url);
     const data = await response.json();
 
